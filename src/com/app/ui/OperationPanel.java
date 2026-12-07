@@ -12,9 +12,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-// Thành viên 4 - feature/swing-ui | package com.app.ui
-
-/** Panel dùng chung cho tab "Mã hóa" và tab "Giải mã". */
+/** Panel dùng chung cho tab "Mã hóa" và tab "Giải mã" */
 public class OperationPanel extends JPanel {
     private final OperationType type;
     private final CryptoService service;
