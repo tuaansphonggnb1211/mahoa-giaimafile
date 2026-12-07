@@ -14,9 +14,6 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-// Thành viên 3 - feature/service-worker | package com.app.service
-
-/** Callback về giao diện (luôn được gọi trên Event Dispatch Thread). */
 public interface TaskListener {
     void onSuccess(String message);
     void onFailure(String message);
