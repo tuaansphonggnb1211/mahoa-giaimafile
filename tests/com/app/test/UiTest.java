@@ -8,7 +8,7 @@ import java.nio.file.Path;
 
 import static com.app.test.TestSupport.*;
 
-/** Kiểm thử logic kiểm tra đầu vào của giao diện (Thành viên 4 - com.app.ui). */
+/** Kiểm thử logic kiểm tra đầu vào của giao diện  */
 public final class UiTest {
     private UiTest() { }
 
