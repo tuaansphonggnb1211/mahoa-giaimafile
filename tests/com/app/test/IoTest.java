@@ -10,7 +10,6 @@ import java.util.Arrays;
 
 import static com.app.test.TestSupport.*;
 
-/** Unit Test tầng I/O & toàn vẹn dữ liệu (Thành viên 2 - com.app.io). */
 public final class IoTest {
     private IoTest() { }
 
@@ -27,7 +26,7 @@ public final class IoTest {
         Encryptor aes = EncryptorFactory.create("AES");
         Encryptor des = EncryptorFactory.create("DES");
 
-        // --- Header ---
+        // Header
         EncHeader h = new EncHeader("AES", new byte[16], new byte[16], new byte[32]);
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         h.write(new DataOutputStream(bos));
@@ -39,14 +38,14 @@ public final class IoTest {
         expect("Header: file quá ngắn -> InvalidFileFormatException", InvalidFileFormatException.class,
                 () -> EncHeader.read(new DataInputStream(new ByteArrayInputStream(new byte[]{'F', 'E', 'N', 'C'}))));
 
-        // --- SHA-256 ---
+        //SHA-256
         File abc = write(dir, "abc.txt", "abc".getBytes("UTF-8"));
         check("SHA-256 của \"abc\" đúng giá trị chuẩn",
                 "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad".equals(hex(ChecksumUtil.sha256(abc, NO_CONTROL, 0, 3))));
         check("MessageDigest.isEqual: so khớp đúng/sai",
                 ChecksumUtil.matches(new byte[]{1, 2}, new byte[]{1, 2}) && !ChecksumUtil.matches(new byte[]{1, 2}, new byte[]{1, 3}));
 
-        // --- Round-trip, tiến độ ---
+        // Round-trip, tiến độ
         byte[] data = randomBytes(300_007, 42);
         File plain = write(dir, "plain.bin", data);
         for (Encryptor e : new Encryptor[]{aes, des}) {
@@ -71,7 +70,7 @@ public final class IoTest {
 
         File aesEnc = new File(dir.toFile(), "p.AES.enc");
 
-        // --- Tình huống lỗi ---
+        // Tình huống lỗi
         File o2 = new File(dir.toFile(), "wrong.out");
         expect("Sai mật khẩu -> CryptoException", CryptoException.class,
                 () -> FileCryptoProcessor.decrypt(aesEnc, o2, "sai".toCharArray(), aes, NO_CONTROL));
