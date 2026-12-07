@@ -1,6 +1,5 @@
 package com.app.test;
 
-/** Chạy toàn bộ kiểm thử: java -cp out:out-test com.app.test.AllTests */
 public final class AllTests {
     public static void main(String[] args) throws Exception {
         CryptoTest.run();
