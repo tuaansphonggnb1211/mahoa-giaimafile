@@ -4,8 +4,6 @@ import javax.crypto.*;
 import javax.crypto.spec.*;
 import java.security.*;
 
-// Thành viên 1 - feature/crypto-core | package com.app.crypto
-
 /** Sinh khóa từ mật khẩu bằng PBKDF2WithHmacSHA256; sinh Salt/IV ngẫu nhiên bằng SecureRandom. */
 public final class PasswordKeyDeriver {
     public static final int ITERATIONS = 65_536;
