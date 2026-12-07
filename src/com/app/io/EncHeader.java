@@ -7,8 +7,6 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.Arrays;
 
-// Thành viên 2 - feature/file-io | package com.app.io
-
 /** Header của file .enc: Magic Bytes, phiên bản, thuật toán, Salt, IV, SHA-256 file gốc. */
 public final class EncHeader {
     public static final byte[] MAGIC = {'F', 'E', 'N', 'C'};
