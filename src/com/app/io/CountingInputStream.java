@@ -7,9 +7,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.Arrays;
 
-// Thành viên 2 - feature/file-io | package com.app.io
-
-/** Luồng lọc đếm số byte đã đọc từ file thật (dùng để tính % tiến độ giải mã). */
+/** Luồng lọc đếm số byte đã đọc từ file thật */
 public final class CountingInputStream extends FilterInputStream {
     private long count;
 
