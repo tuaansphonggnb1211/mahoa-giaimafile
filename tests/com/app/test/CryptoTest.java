@@ -8,7 +8,6 @@ import java.util.Arrays;
 
 import static com.app.test.TestSupport.*;
 
-/** Unit Test tầng mã hóa (Thành viên 1 - com.app.crypto). */
 public final class CryptoTest {
     private CryptoTest() { }
 
