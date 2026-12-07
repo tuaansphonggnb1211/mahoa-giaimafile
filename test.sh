@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-# Biên dịch và chạy toàn bộ bộ kiểm thử (TV1..TV4)
 set -e
 cd "$(dirname "$0")"
 rm -rf out out-test && mkdir out out-test
