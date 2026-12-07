@@ -4,9 +4,6 @@ import javax.crypto.*;
 import javax.crypto.spec.*;
 import java.security.*;
 
-// Thành viên 1 - feature/crypto-core | package com.app.crypto
-
-/** Factory chọn chiến lược mã hóa theo tên thuật toán. */
 public final class EncryptorFactory {
     private EncryptorFactory() { }
 
