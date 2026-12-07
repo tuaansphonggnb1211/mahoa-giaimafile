@@ -12,9 +12,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-// Thành viên 4 - feature/swing-ui | package com.app.ui
-
-/** Tab "Lịch sử": hiển thị nhật ký lên JTable. */
+/** Hiển thị nhật ký lên JTable. */
 public class HistoryPanel extends JPanel {
     private final CryptoService service;
     private final DefaultTableModel model = new DefaultTableModel(
@@ -67,7 +65,7 @@ public class HistoryPanel extends JPanel {
     public void refresh() {
         model.setRowCount(0);
         List<LogEntry> entries = service.getHistory();
-        Collections.reverse(entries);                                   // mới nhất lên đầu
+        Collections.reverse(entries);                  
         for (LogEntry e : entries) {
             model.addRow(new Object[]{e.time, e.fileName, e.operation, e.algorithm,
                     LogEntry.formatSize(e.sizeBytes), e.status});
