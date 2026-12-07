@@ -14,8 +14,6 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-// Thành viên 3 - feature/service-worker | package com.app.service
-
 public enum OperationType {
     ENCRYPT("Mã hóa"), DECRYPT("Giải mã");
 
