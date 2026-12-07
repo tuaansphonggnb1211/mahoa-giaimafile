@@ -14,8 +14,6 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-// Thành viên 3 - feature/service-worker | package com.app.service
-
 /** Lớp Service trung gian nối giao diện Swing với tầng Crypto & I/O. */
 public final class CryptoService {
     private final HistoryLogger logger;
@@ -24,7 +22,6 @@ public final class CryptoService {
         this(Paths.get(System.getProperty("user.home"), "FileEncryptionTool").resolve("history_log.csv"));
     }
 
-    /** Cho phép chỉ định file log riêng (dùng trong kiểm thử). */
     public CryptoService(Path logFile) {
         this.logger = new HistoryLogger(logFile);
     }
