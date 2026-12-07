@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-# Biên dịch + đóng gói FileEncryptionTool.jar (cần JDK 11+)
 set -e
 cd "$(dirname "$0")"
 rm -rf out && mkdir out
