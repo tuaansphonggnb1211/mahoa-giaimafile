@@ -8,9 +8,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 
-// Thành viên 2 - feature/file-io | package com.app.io
-
-/** Tiện ích SHA-256 kiểm tra toàn vẹn dữ liệu. */
+/** Kiểm tra toàn vẹn dữ liệu */
 public final class ChecksumUtil {
     private ChecksumUtil() { }
 
