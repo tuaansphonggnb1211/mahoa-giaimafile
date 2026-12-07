@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 
 import static com.app.test.TestSupport.*;
 
-/** Unit Test tầng Service: SwingWorker, hủy luồng, nhật ký CSV (Thành viên 3 - com.app.service). */
+/** Unit Test tầng Service: SwingWorker, hủy luồng, nhật ký CSV */
 public final class ServiceTest {
     private ServiceTest() { }
 
@@ -21,7 +21,6 @@ public final class ServiceTest {
         volatile String message = "";
     }
 
-    /** Chạy một tác vụ nền và chờ kết quả. cancelAtPercent < 0: không hủy. */
     private static Result runTask(CryptoService s, OperationType t, File in, File out, String pw, String alg,
                                   int cancelAtPercent) throws Exception {
         Result res = new Result();
@@ -41,7 +40,7 @@ public final class ServiceTest {
         }
         w.execute();
         latch.await(120, TimeUnit.SECONDS);
-        Thread.sleep(300);                                              // chờ luồng nền dọn file
+        Thread.sleep(300);                                      
         return res;
     }
 
@@ -49,7 +48,7 @@ public final class ServiceTest {
         section("TV3 - com.app.service");
         Path dir = tempDir();
 
-        // --- LogEntry / HistoryLogger ---
+        // LogEntry / HistoryLogger 
         List<String> f = LogEntry.parseCsvLine("\"a,\"\"b\"\".pdf\",x,\"\"");
         check("CSV: tách đúng trường có dấu phẩy và nháy kép", f.size() == 3 && f.get(0).equals("a,\"b\".pdf") && f.get(2).isEmpty());
         check("formatSize: B / KB / MB",
@@ -66,8 +65,8 @@ public final class ServiceTest {
                         && rows.get(1).status.equals("FAILED") && rows.get(1).operation.equals("DECRYPT"));
         logger.clear();
         check("Log: xóa lịch sử", logger.readAll().isEmpty());
-
-        // --- SwingWorker ---
+        
+        // SwingWorker 
         CryptoService svc = new CryptoService(new File(dir.toFile(), "history.csv").toPath());
         byte[] data = randomBytes(2_000_000, 5);
         File in = write(dir, "doc.bin", data);
