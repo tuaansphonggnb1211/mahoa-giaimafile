@@ -7,25 +7,19 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.Arrays;
 
-// Thành viên 2 - feature/file-io | package com.app.io
-
 /** Mã hóa / giải mã file dạng luồng theo buffer 8KB, không nạp cả file vào RAM. */
 public final class FileCryptoProcessor {
     public static final int BUFFER_SIZE = 8 * 1024;
 
     private FileCryptoProcessor() { }
 
-    /**
-     * Mã hóa: (1) tính SHA-256 file gốc, (2) ghi Header, (3) ghi dữ liệu qua CipherOutputStream.
-     * Tiến độ: nửa đầu = băm, nửa sau = mã hóa.
-     */
     public static void encrypt(File in, File out, char[] password, Encryptor encryptor, TaskControl control)
             throws IOException, CryptoException, OperationCancelledException {
         ensureDifferent(in, out);
         long size = Math.max(1, in.length());
         long total = size * 2;
 
-        byte[] hash = ChecksumUtil.sha256(in, control, 0, total);      // mở file nguồn -> FileNotFoundException nếu mất
+        byte[] hash = ChecksumUtil.sha256(in, control, 0, total);   
 
         byte[] salt = PasswordKeyDeriver.randomBytes(PasswordKeyDeriver.SALT_LENGTH);
         byte[] iv = PasswordKeyDeriver.randomBytes(encryptor.getIvLength());
@@ -54,14 +48,10 @@ public final class FileCryptoProcessor {
             }
             success = true;
         } finally {
-            if (!success) Files.deleteIfExists(out.toPath());          // xóa file .enc ghi dở
+            if (!success) Files.deleteIfExists(out.toPath());       
         }
     }
 
-    /**
-     * Giải mã: đọc Header (kiểm tra Magic + thuật toán) -> sinh khóa -> giải mã qua CipherInputStream
-     * -> đối chiếu SHA-256. Mọi lỗi/hủy đều xóa file xuất dở.
-     */
     public static void decrypt(File in, File out, char[] password, Encryptor selected, TaskControl control)
             throws IOException, CryptoException, InvalidFileFormatException, OperationCancelledException {
         ensureDifferent(in, out);
@@ -70,7 +60,7 @@ public final class FileCryptoProcessor {
         try (CountingInputStream counter = new CountingInputStream(new FileInputStream(in));
              DataInputStream dis = new DataInputStream(new BufferedInputStream(counter, BUFFER_SIZE))) {
 
-            EncHeader header = EncHeader.read(dis);                    // sai Magic -> InvalidFileFormatException
+            EncHeader header = EncHeader.read(dis);        
 
             if (!header.algorithm.equalsIgnoreCase(selected.getName())) {
                 throw new InvalidFileFormatException("Thuật toán đã chọn (" + selected.getName()
@@ -106,12 +96,11 @@ public final class FileCryptoProcessor {
                 if (translated != null) throw translated;
                 throw e;
             } finally {
-                if (!success) Files.deleteIfExists(out.toPath());      // không để lại file giải mã hỏng
+                if (!success) Files.deleteIfExists(out.toPath()); 
             }
         }
     }
 
-    /** CipherInputStream bọc BadPaddingException/IllegalBlockSizeException trong IOException -> bóc ra. */
     private static CryptoException translate(IOException e) {
         for (Throwable t = e; t != null; t = t.getCause()) {
             if (t instanceof BadPaddingException) {
