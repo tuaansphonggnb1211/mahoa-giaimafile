@@ -14,8 +14,6 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-// Thành viên 3 - feature/service-worker | package com.app.service
-
 /** Một dòng nhật ký: thời gian, tên file, thao tác, thuật toán, kích thước, trạng thái. */
 public final class LogEntry {
     public static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -61,7 +59,6 @@ public final class LogEntry {
         return "\"" + s.replace("\"", "\"\"") + "\"";
     }
 
-    /** Tách một dòng CSV có hỗ trợ dấu nháy kép. */
     public static List<String> parseCsvLine(String line) {
         List<String> out = new ArrayList<>();
         StringBuilder sb = new StringBuilder();
