@@ -14,9 +14,7 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-// Thành viên 3 - feature/service-worker | package com.app.service
-
-/** Tác vụ nền: chạy mã hóa/giải mã trên luồng riêng, cập nhật % và hỗ trợ hủy. */
+/** Chạy mã hóa/giải mã trên luồng riêng, cập nhật % và hỗ trợ hủy */
 public final class CryptoWorker extends SwingWorker<Void, Void> implements TaskControl {
     private final OperationType type;
     private final String algorithm;
@@ -48,7 +46,7 @@ public final class CryptoWorker extends SwingWorker<Void, Void> implements TaskC
             } else {
                 FileCryptoProcessor.decrypt(inputFile, outputFile, password, encryptor, this);
             }
-            if (isCancelled()) {                                        // hủy sát lúc vừa xong -> dọn file
+            if (isCancelled()) {                              
                 Files.deleteIfExists(outputFile.toPath());
             } else {
                 setProgress(100);
@@ -108,7 +106,6 @@ public final class CryptoWorker extends SwingWorker<Void, Void> implements TaskC
         }
     }
 
-    /** Chuyển ngoại lệ kỹ thuật thành thông báo dễ hiểu cho người dùng. */
     private String describe(Throwable t) {
         if (t instanceof CryptoException || t instanceof InvalidFileFormatException) {
             return t.getMessage();
