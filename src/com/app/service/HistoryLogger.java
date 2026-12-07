@@ -14,8 +14,6 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-// Thành viên 3 - feature/service-worker | package com.app.service
-
 /** Ghi/đọc lịch sử thao tác ra file CSV bằng BufferedWriter / BufferedReader. */
 public final class HistoryLogger {
     private static final String CSV_HEADER = "Time,File,Operation,Algorithm,SizeBytes,Status";
