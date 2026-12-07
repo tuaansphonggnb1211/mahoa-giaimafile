@@ -4,8 +4,6 @@ import javax.crypto.*;
 import javax.crypto.spec.*;
 import java.security.*;
 
-// Thành viên 1 - feature/crypto-core | package com.app.crypto
-
 /** Lớp trừu tượng dùng chung cho các thuật toán khối chạy mode CBC + PKCS5Padding. */
 public abstract class CbcEncryptor implements Encryptor {
     private final String name;
