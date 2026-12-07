@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Tiện ích kiểm thử tối giản (không cần JUnit để giữ nguyên yêu cầu "không dùng thư viện ngoài"). */
+/** Tiện ích kiểm thử tối giản */
 public final class TestSupport {
     public interface Action { void run() throws Exception; }
 
