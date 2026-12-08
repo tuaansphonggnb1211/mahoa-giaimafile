@@ -163,10 +163,10 @@ Kết quả lần chạy cuối: **59 kiểm thử đạt, 0 thất bại** (b�
 
 | Thành viên / package | Tệp kiểm thử | Số test | Nội dung chính |
 |---|---|---|---|
-| TV1 - `crypto` | `CryptoTest` | 13 | Tham số AES/DES, Factory, round-trip, PBKDF2, Salt ngẫu nhiên |
-| TV2 - `io` | `IoTest` | 23 | Header, SHA-256, round-trip, sai mật khẩu, tệp lạ/bị sửa, hủy giữa chừng |
-| TV3 - `service` | `ServiceTest` | 13 | CSV, ghi/đọc/xóa log, `CryptoWorker` các trạng thái SUCCESS/FAILED/CANCELLED |
-| TV4 - `ui` | `UiTest` | 10 | Các quy tắc của `InputValidator` |
+| Pham Tuan Phong - `crypto` | `CryptoTest` | 13 | Tham số AES/DES, Factory, round-trip, PBKDF2, Salt ngẫu nhiên |
+| le Anh Quyet - `io` | `IoTest` | 23 | Header, SHA-256, round-trip, sai mật khẩu, tệp lạ/bị sửa, hủy giữa chừng |
+| Pham Hoang Anh - `service` | `ServiceTest` | 13 | CSV, ghi/đọc/xóa log, `CryptoWorker` các trạng thái SUCCESS/FAILED/CANCELLED |
+| Le Tri Thanh - `ui` | `UiTest` | 10 | Các quy tắc của `InputValidator` |
 | **Tổng** | | **59** | |
 
 ### Kịch bản kiểm thử tích hợp trên giao diện (7 tình huống)
